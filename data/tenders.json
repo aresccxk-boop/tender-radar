@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 03:00",
+  "updated_at": "2026-12-03 13:34",
   "timezone": "Asia/Shanghai",
   "runner": "github-actions",
   "sources": [
@@ -8,24 +8,24 @@
       "name": "广东省公共资源交易平台",
       "status": "ok",
       "listed": 838,
-      "kept": 19,
-      "note": "列表 838 条，标题命中 19 条，补详情 19 条"
+      "kept": 21,
+      "note": "列表 838 条，标题命中 21 条，补详情 21 条"
     },
     {
       "id": "henan",
       "name": "河南省政府采购网",
-      "status": "ok",
-      "listed": 528,
+      "status": "fail",
+      "listed": 0,
       "kept": 0,
-      "note": "列表 528 条，标题命中 0 条，补详情 0 条"
+      "note": "栏目超时：采购意向、招标公告、更正、结果中标"
     },
     {
       "id": "ggzy",
       "name": "全国公共资源交易平台",
-      "status": "partial",
-      "listed": 5537,
-      "kept": 5154,
-      "note": "本轮时间用尽，已完成 1242/1408，下次从断点继续。未重新抓到的旧公告会保留，不会退回只翻前两页。"
+      "status": "ok",
+      "listed": 456,
+      "kept": 422,
+      "note": "32 省近 120 天按省翻页。列表 456 条，本轮新收录 422 条，补详情 50 条，进度 1408/1408。未重新抓到的旧公告会保留，不会退回只翻前两页。"
     },
     {
       "id": "ccgp",
@@ -52,8 +52,48 @@
       "note": "HTTP 403，WAF 拒绝"
     }
   ],
-  "count": 13721,
+  "count": 13725,
   "items": [
+    {
+      "id": "b968a28cbfd6c954",
+      "title": "广州市番禺区象贤中学物理、化学实验室更新项目结果公告",
+      "buyer": "广州市番禺区象贤中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-03",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=8a7e9d4ca0750d0301a2398e0a9e4fec&projectCode=ZYGA264105027&bizCode=3871&siteCode=440100&publishDate=20261203095031&source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangzhou",
+      "city": "广州",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "化学实验室"
+      ],
+      "summary": "采购项目编号：ZYGA264105027 采购项目名称：广州市番禺区象贤中学物理、化学实验室更新项目 价款形式代码：金额 中标 (成交) 价格：1369820.000000 价格单位：元 中标优惠率或其它类型价格： 公告性质：正常公告 一、项目编号：ZYGA264105027 二、项目名称：广州市番禺区象贤中学物理、化学实验室更新项目 三、采购结果 合同包1"
+    },
+    {
+      "id": "98e632e7814933f4",
+      "title": "佛山大学智慧教室设备更新结果公告",
+      "buyer": "佛山大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-03",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=8a7e8e6aa0750c6601a239898ada034c&projectCode=440601-2026-03495&bizCode=3871&siteCode=440600&publishDate=20261203110552&source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangdong",
+      "city": "佛山市",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ],
+      "summary": "采购项目编号：440601-2026-03495 采购项目名称：佛山大学智慧教室设备更新 价款形式代码：金额 中标 (成交) 价格：3511000.000000 价格单位：元 中标优惠率或其它类型价格： 公告性质：正常公告 一、项目编号：440601-2026-03495 二、项目名称：佛山大学智慧教室设备更新 三、采购结果 合同包1(佛山大学智慧教室设备更"
+    },
     {
       "id": "92cec0664d2adbf1",
       "title": "上饶市政务服务中心关于鄱阳县职业技术学校实训基地建设项目智慧黑板采购项目（项目编号：SRZFCG-2026-195#）询价采购公告",
@@ -281,6 +321,26 @@
       "keywords": [
         "智慧教室"
       ]
+    },
+    {
+      "id": "3ff72e084debb08c",
+      "title": "石河子大学将军山校区智慧教室建设项目的终止公告",
+      "buyer": "石河子大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-01",
+      "deadline": "",
+      "source": "兵团公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/660000/0201/20261201/c229e8928e4029a076ef71532aaf2fa4.html",
+      "region": "national",
+      "city": "",
+      "province": "兵团",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧教室"
+      ],
+      "summary": "全国公共资源交易平台 石河子大学将军山校区智慧教室建设项目的终止公告 发布时间：2026-12-01 17:25 信息来源： 原文链接地址 一、项目基本情况 采购项目编号： 兵2026-098 采购项目名称： 石河子大学将军山校区智慧教室建设项目 二、 项目终止的原因 采购项目发生重大变故，现终止本次采购，后续在兵团公共资源交易平台重新组织采购。 三、 其他"
     },
     {
       "id": "487dc142e5e58ad2",
@@ -549,6 +609,26 @@
       "keywords": [
         "智慧教室"
       ]
+    },
+    {
+      "id": "0b1c5e9bf4dd38f4",
+      "title": "新疆大学喀什校区理学院化学实验室增补设备采购项目废标公告",
+      "buyer": "新疆大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-01",
+      "deadline": "",
+      "source": "新疆公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/650000/0201/20261201/d307f3d77c9c2630d0fbe8b649e9f2e6.html",
+      "region": "national",
+      "city": "",
+      "province": "新疆",
+      "type_hint": "招标公告",
+      "keywords": [
+        "化学实验室"
+      ],
+      "summary": "全国公共资源交易平台 新疆大学喀什校区理学院化学实验室增补设备采购项目废标公告 发布时间：2026-12-01 19:14 信息来源： 原文链接地址"
     },
     {
       "id": "665bc1538d1e9eec",
