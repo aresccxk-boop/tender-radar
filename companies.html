@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查公司 · 共时招标雷达</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/companies.css">
+</head>
+<body class="co-body">
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>信息查看</h1>
+      <p class="subhead">共时招标雷达</p>
+      <p id="updated">正在读取数据…</p>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="栏目">
+    <a href="index.html">标讯</a>
+    <a href="companies.html" class="on" aria-current="page">查公司</a>
+  </nav>
+</header>
+
+<div class="find co-find">
+  <div class="find-row">
+    <label class="q-wrap">
+      <span class="sr">搜索单位</span>
+      <input id="q" type="search" placeholder="搜索单位名称。空格同时包含，| 或逗号任一包含" autocomplete="off" enterkeyhint="search">
+    </label>
+    <button type="button" id="go">搜索</button>
+  </div>
+  <div class="hints" id="examples"></div>
+  <p class="find-note">只汇总已收录标讯里的采购单位、中标单位，以及标题里写明的代理机构。不查询工商登记。中标单位只在公告写明成交供应商时列入。</p>
+</div>
+
+<div id="view" class="co-view">
+  <p class="co-loading">正在读取标讯…</p>
+</div>
+
+<footer class="co-foot">深圳共时科技 · 数字员工团队出品</footer>
+<div id="toast" role="status"></div>
+<script src="assets/companies.js"></script>
+</body>
+</html>
