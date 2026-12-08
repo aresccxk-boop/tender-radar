@@ -311,22 +311,28 @@
 
 function boot(api) {
   "use strict";
-  var PAGE = 30;
-  var TPAGE = 20;
-  var EXAMPLES = ["大学", "教育局", "招标代理", "郑州", "中学"];
-  var ROLE_ORDER = api.ROLE_ORDER;
+  var EXAMPLES = ["河南锐思博尔科技有限公司", "深圳市", "深圳市共时科技有限公司"];
+  var FIELDS = [
+    ["credit_code", "统一社会信用代码"],
+    ["legal_person", "法定代表人"],
+    ["reg_capital", "注册资本"],
+    ["status", "登记状态"],
+    ["ent_type", "企业类型"],
+    ["established", "成立日期"],
+    ["approved", "核准日期"],
+    ["reg_authority", "登记机关"],
+    ["address", "住所"],
+    ["region", "所属地区"]
+  ];
 
   var rules = null;
   var companies = [];
   var byKey = Object.create(null);
   var meta = {};
-  var ready = false;
-  var failed = false;
-  var state = blankState();
-
-  function blankState() {
-    return { q: "", role: "", sort: "count", dir: "desc", page: 1, name: "", tpage: 1 };
-  }
+  var tendersReady = false;
+  var state = { q: "", pick: "" };
+  var cache = null;
+  var seq = 0;
 
   function $(id) { return document.getElementById(id); }
 
@@ -336,373 +342,281 @@ function boot(api) {
     });
   }
 
-  function nameOf(list, id) {
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]["名称"] || list[i].name || id;
-    return id;
+  function shown(value) {
+    var text = String(value == null ? "" : value).trim();
+    return text ? esc(text) : "暂无";
   }
 
   function readUrl() {
-    var p = new URLSearchParams(location.search);
-    state = blankState();
-    state.q = p.get("q") || "";
-    var role = p.get("role") || "";
-    state.role = ROLE_ORDER.indexOf(role) >= 0 ? role : "";
-    var sort = p.get("sort") || "count";
-    state.sort = sort === "latest" || sort === "name" ? sort : "count";
-    state.dir = p.get("dir") === "asc" ? "asc" : "desc";
-    state.page = Math.max(1, parseInt(p.get("page") || "1", 10) || 1);
-    state.name = p.get("name") || "";
-    state.tpage = Math.max(1, parseInt(p.get("tpage") || "1", 10) || 1);
+    var params = new URLSearchParams(location.search);
+    state.q = params.get("q") || params.get("name") || "";
+    state.pick = params.get("pick") || "";
   }
 
   function href(patch) {
-    var next = {
-      q: state.q, role: state.role, sort: state.sort, dir: state.dir,
-      page: state.page, name: state.name, tpage: state.tpage
-    };
-    Object.keys(patch || {}).forEach(function (k) { next[k] = patch[k]; });
-    var p = new URLSearchParams();
-    if (next.q) p.set("q", next.q);
-    if (next.role) p.set("role", next.role);
-    if (next.sort && next.sort !== "count") p.set("sort", next.sort);
-    if (next.dir && next.dir !== "desc") p.set("dir", next.dir);
-    if (next.page > 1) p.set("page", String(next.page));
-    if (next.name) p.set("name", next.name);
-    if (next.name && next.tpage > 1) p.set("tpage", String(next.tpage));
-    var qs = p.toString();
+    var next = { q: state.q, pick: state.pick };
+    Object.keys(patch || {}).forEach(function (key) { next[key] = patch[key]; });
+    var params = new URLSearchParams();
+    if (next.q) params.set("q", next.q);
+    if (next.pick) params.set("pick", next.pick);
+    var qs = params.toString();
     return "companies.html" + (qs ? "?" + qs : "");
   }
 
-  function writeUrl(mode) {
-    var url = href();
-    if (mode === "push") history.pushState(null, "", url);
-    else history.replaceState(null, "", url);
+  function statusClass(status) {
+    var text = status || "";
+    if (/存续|在营|在业|开业|正常/.test(text)) return "live";
+    if (/吊销|注销|撤销|清算/.test(text)) return "dead";
+    return "quiet";
   }
 
-  function pairs(obj) {
-    return Object.keys(obj || {}).map(function (k) { return { name: k, n: obj[k] }; }).sort(function (a, b) {
-      return b.n - a.n || a.name.localeCompare(b.name, "zh");
+  function tagsHtml(company) {
+    var html = "";
+    if (company.status) html += '<span class="tag ' + statusClass(company.status) + '">' + esc(company.status) + "</span>";
+    (company.tags || []).forEach(function (tag) {
+      html += '<span class="tag">' + esc(tag) + "</span>";
     });
+    return html;
   }
 
-  function roleTags(roles, withCount) {
-    var list = Array.isArray(roles) ? roles : ROLE_ORDER.filter(function (r) { return roles && roles[r]; });
-    return list.map(function (role) {
-      var cls = role === "中标人" ? " win" : role === "代理机构" ? " agent" : "";
-      var extra = !Array.isArray(roles) && withCount ? " " + roles[role] : "";
-      return '<span class="tag' + cls + '">' + esc(role + extra) + "</span>";
+  function tenderOf(name) {
+    if (!tendersReady || !name) return null;
+    return byKey[api.normName(name)] || null;
+  }
+
+  function tenderSection(name) {
+    var record = tenderOf(name);
+    if (!record || !record.count) return "";
+    var rows = record.notices.slice(0, 8).map(function (notice) {
+      var title = notice.url
+        ? '<a href="' + esc(notice.url) + '" target="_blank" rel="noopener">' + esc(notice.title) + "</a>"
+        : esc(notice.title);
+      var locate = notice.id
+        ? '<a href="index.html?id=' + esc(encodeURIComponent(notice.id)) + '">在列表中定位</a>'
+        : "";
+      return "<tr><td>" + esc(notice.date || "—") + "</td><td>" + esc((notice.roles || []).join("、")) +
+        "</td><td class=\"title\">" + title + '<div class="sub">' + locate + "</div></td><td class=\"co-hide-sm\">" +
+        esc(notice.region || "—") + "</td></tr>";
     }).join("");
+    var more = record.count > 8
+      ? '<p class="co-fine">还有 ' + (record.count - 8) + ' 条。<a href="index.html?q=' + esc(encodeURIComponent(name)) + '">在标讯里继续看</a></p>'
+      : "";
+    return "<h3>本雷达关联标讯</h3><p class=\"co-fine\">只列出招标雷达已经收录、且名称对得上的公告。</p>" +
+      '<div class="table-wrap"><table><thead><tr><th>发布</th><th>角色</th><th>标题</th><th class="co-hide-sm">地区</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div>" + more;
   }
 
-  function findCompany(name) {
-    var key = api.normName(name);
-    return key ? byKey[key] || null : null;
+  function placeholders() {
+    return '<h3>尚未开通</h3><div class="co-placeholders">' +
+      ["招投标动态", "企业图谱", "股权结构", "关系图谱"].map(function (label) {
+        return '<button type="button" disabled>' + label + "</button>";
+      }).join("") +
+      '</div><p class="co-fine">公示系统这次没有这些栏目。入口先留着，点不了。</p>';
   }
 
-  function sortList(list) {
-    var dir = state.dir === "asc" ? 1 : -1;
-    var key = state.sort;
-    return list.slice().sort(function (a, b) {
-      if (key === "name") return a.name.localeCompare(b.name, "zh") * dir;
-      var av = key === "latest" ? a.latest : a.count;
-      var bv = key === "latest" ? b.latest : b.count;
-      var aEmpty = av == null || av === "";
-      var bEmpty = bv == null || bv === "";
-      if (aEmpty && bEmpty) return a.name.localeCompare(b.name, "zh");
-      if (aEmpty) return 1;
-      if (bEmpty) return -1;
-      if (av < bv) return -1 * dir;
-      if (av > bv) return 1 * dir;
-      if (key !== "latest" && a.latest !== b.latest) return a.latest < b.latest ? 1 : -1;
-      return a.name.localeCompare(b.name, "zh");
-    });
-  }
-
-  function highlight(text, groups) {
-    var src = String(text == null ? "" : text);
-    if (!src) return "";
-    var terms = [];
-    (groups || []).forEach(function (group) {
-      group.forEach(function (term) {
-        if (term && terms.indexOf(term) < 0) terms.push(term);
-      });
-    });
-    if (!terms.length) return esc(src);
-    terms.sort(function (a, b) { return b.length - a.length; });
-    var parts = src.split(new RegExp("(" + terms.map(function (t) {
-      return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }).join("|") + ")", "ig"));
-    return parts.map(function (part, i) {
-      return i % 2 === 1 ? "<mark>" + esc(part) + "</mark>" : esc(part);
+  function fieldGrid(company) {
+    var cells = FIELDS.map(function (pair) {
+      return "<div><dt>" + pair[1] + "</dt><dd>" + shown(company[pair[0]]) + "</dd></div>";
     }).join("");
+    return '<dl class="co-fields">' + cells +
+      '<div class="wide"><dt>经营范围</dt><dd>' + shown(company.scope) + "</dd></div></dl>";
   }
 
-  function budgetSummary(notices) {
-    var sum = 0;
-    var known = 0;
-    notices.forEach(function (n) {
-      if (n.budget != null && n.budget !== "") { sum += Number(n.budget); known++; }
-    });
-    if (!known) return "这些标讯没有写明预算。";
-    return "写明预算的有 " + known + " 条，合计 " + api.moneyText(sum) + "。";
+  function peopleTable(title, rows, second) {
+    var body = rows && rows.length
+      ? rows.map(function (row) {
+        return "<tr><td>" + shown(row.name) + "</td><td>" + shown(row[second]) + "</td></tr>";
+      }).join("")
+      : '<tr><td colspan="2">暂无</td></tr>';
+    var head = second === "ratio" ? "<th>姓名 / 名称</th><th>持股比例</th>" : "<th>姓名</th><th>职务</th>";
+    return "<h3>" + title + "</h3><div class=\"table-wrap\"><table><thead><tr>" + head +
+      "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
-  function renderList() {
-    var groups = api.queryGroups(state.q);
-    var named = companies.filter(function (co) { return api.matchName(co, groups); });
-    var roleCounts = { "采购人": 0, "中标人": 0, "代理机构": 0 };
-    named.forEach(function (co) {
-      ROLE_ORDER.forEach(function (role) { if (co.roles[role]) roleCounts[role] += 1; });
-    });
-    var shown = named.filter(function (co) { return !state.role || co.roles[state.role]; });
-    shown = sortList(shown);
-    var pages = Math.max(1, Math.ceil(shown.length / PAGE) || 1);
-    if (state.page > pages) {
-      state.page = pages;
-      writeUrl("replace");
-    }
-    var start = (state.page - 1) * PAGE;
-    var slice = shown.slice(start, start + PAGE);
-    var summary;
-    if (!shown.length) summary = "没有符合条件的单位。换个名称，或去掉角色筛选。";
-    else if (!state.q && !state.role) summary = "库内 " + companies.length + " 家单位。未输入名称时按出现次数排列。";
-    else summary = "找到 " + shown.length + " 家" + (state.q ? "（" + state.q + "）" : "") + "。";
+  function cardHtml(company) {
+    var pick = company.credit_code || company.name;
+    var radar = tenderOf(company.name);
+    var extra = radar && radar.count ? '<p class="reg-radar">本雷达里有 ' + radar.count + " 条相关公告</p>" : "";
+    return '<a class="reg-card js" href="' + esc(href({ pick: pick })) + '">' +
+      '<div class="reg-card-top"><strong class="reg-name">' + esc(company.name || "未命名主体") + "</strong>" +
+      '<span class="reg-tags">' + tagsHtml(company) + "</span></div>" +
+      '<dl class="reg-meta">' +
+      "<div><dt>法定代表人</dt><dd>" + shown(company.legal_person) + "</dd></div>" +
+      "<div><dt>注册资本</dt><dd>" + shown(company.reg_capital) + "</dd></div>" +
+      "<div><dt>成立日期</dt><dd>" + shown(company.established) + "</dd></div>" +
+      "</dl>" + extra + "</a>";
+  }
 
-    var chips = '<a class="js' + (state.role ? "" : " on") + '" href="' + esc(href({ role: "", page: 1 })) + '">全部 ' + named.length + "</a>" +
-      ROLE_ORDER.map(function (role) {
-        var next = state.role === role ? "" : role;
-        return '<a class="js' + (state.role === role ? " on" : "") + '" href="' + esc(href({ role: next, page: 1 })) + '">' + esc(role) + " " + roleCounts[role] + "</a>";
-      }).join("");
+  function officialLink(url) {
+    var href = url || "https://www.gsxt.gov.cn/index.html";
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener">打开国家企业信用信息公示系统</a>';
+  }
 
-    var sorts = [
-      ["count", "出现次数"],
-      ["latest", "最近出现"],
-      ["name", "名称"]
-    ].map(function (pair) {
-      var key = pair[0];
-      var dir = state.sort === key ? (state.dir === "desc" ? "asc" : "desc") : (key === "name" ? "asc" : "desc");
-      var arrow = state.sort === key ? (state.dir === "asc" ? " ↑" : " ↓") : "";
-      return '<a class="js' + (state.sort === key ? " on" : "") + '" href="' + esc(href({ sort: key, dir: dir, page: 1 })) + '">' + pair[1] + arrow + "</a>";
-    }).join("");
-
-    var rows;
-    if (!slice.length) rows = '<p class="co-empty">没有符合条件的单位。</p>';
-    else rows = slice.map(function (co) {
-      return '<a class="co-row js" href="' + esc(href({ name: co.name, tpage: 1 })) + '">' +
-        '<span class="co-name">' + highlight(co.name, groups) + "</span>" +
-        '<span class="co-count">' + co.count + " 次</span>" +
-        '<span class="co-roles">' + roleTags(co.roles, false) + "</span>" +
-        '<span class="co-date">最近 ' + esc(co.latest || "—") + "</span>" +
-        "</a>";
-    }).join("");
-
-    var pager = '<div class="co-pager">' +
-      (state.page > 1 ? '<a class="js" href="' + esc(href({ page: state.page - 1 })) + '">上一页</a>' : '<span class="off">上一页</span>') +
-      "<span>" + state.page + " / " + pages + "</span>" +
-      (state.page < pages ? '<a class="js" href="' + esc(href({ page: state.page + 1 })) + '">下一页</a>' : '<span class="off">下一页</span>') +
-      "</div>";
-
-    $("view").innerHTML =
-      '<div class="chips">' + chips + "</div>" +
-      '<div class="co-tools"><p class="co-sum">' + esc(summary) + '</p><div class="sorts">' + sorts + "</div></div>" +
-      rows +
-      (shown.length ? pager : "");
+  function renderIntro() {
+    $("view").innerHTML = '<p class="co-empty">输入企业名称或统一社会信用代码。可以查任意市场主体，不限本雷达已经收录的单位。</p>';
     document.title = "查公司 · 共时招标雷达";
   }
 
-  function renderDetail() {
-    var co = findCompany(state.name);
-    if (!co) {
-      $("view").innerHTML =
-        '<p><a class="co-back js" href="' + esc(href({ name: "", tpage: 1 })) + '">← 返回单位列表</a></p>' +
-        '<p class="co-empty">库内没有「' + esc(state.name) + '」。名称要和标讯里的采购单位、中标单位或标题中的代理机构一致。</p>' +
-        '<p><a class="js co-back" href="' + esc(href({ q: state.name, name: "", page: 1, tpage: 1 })) + '">用这个词搜索</a></p>';
+  function renderPayload(payload) {
+    if (!payload) {
+      renderIntro();
+      return;
+    }
+    if (!payload.ok) {
+      $("view").innerHTML = '<div class="co-error"><p>' + esc(payload.message || "公示系统限流，请稍后重试。") + "</p><p>" +
+        officialLink(payload.source_home) + "</p></div>";
       document.title = "查公司 · 共时招标雷达";
       return;
     }
-    var pages = Math.max(1, Math.ceil(co.notices.length / TPAGE) || 1);
-    if (state.tpage > pages) {
-      state.tpage = pages;
-      writeUrl("replace");
+    var results = payload.results || [];
+    if (state.pick) {
+      var picked = null;
+      results.forEach(function (company) {
+        var key = company.credit_code || company.name;
+        if (key === state.pick) picked = company;
+      });
+      if (picked) {
+        renderDetail(picked, payload);
+        return;
+      }
     }
-    var start = (state.tpage - 1) * TPAGE;
-    var slice = co.notices.slice(start, start + TPAGE);
-    var regs = pairs(co.regions);
-    var topRegs = regs.slice(0, 8);
-    var restRegs = regs.slice(8);
-    var maxReg = topRegs.length ? topRegs[0].n : 1;
-    var regHtml = topRegs.length ? topRegs.map(function (r) {
-      var width = Math.max(2, Math.round(r.n / maxReg * 100));
-      return '<div class="bar"><span class="bar-k">' + esc(r.name) + '</span><span class="bar-t"><i style="width:' + width + '%"></i></span><span class="bar-n">' + r.n + "</span></div>";
-    }).join("") : '<p class="co-fine">这些标讯没有写明地区。</p>';
-    if (restRegs.length) {
-      var restN = 0;
-      restRegs.forEach(function (r) { restN += r.n; });
-      regHtml += '<p class="co-fine">其余 ' + restRegs.length + " 个地区，" + restN + " 条。</p>";
-    }
-    var linePairs = pairs(co.lines);
-    var lineHtml = linePairs.map(function (r) {
-      return '<span class="tag">' + esc(nameOf(rules["产品线"] || [], r.name)) + " " + r.n + "</span>";
-    }).join("");
-    var kwPairs = pairs(co.keywords).slice(0, 8);
-    var kwHtml = kwPairs.length
-      ? '<p class="kw">' + kwPairs.map(function (r) { return '<span class="tag">' + esc(r.name) + " " + r.n + "</span>"; }).join("") + "</p>"
-      : '<p class="co-fine">这些标讯没有单独记下关键词。</p>';
-    var alias = co.aliases && co.aliases.length
-      ? '<p class="co-alias">标讯里也写成：' + esc(co.aliases.slice(0, 3).join("、")) + "</p>"
-      : "";
-    var rows = slice.map(function (n) {
-      var title = n.url
-        ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>"
-        : esc(n.title);
-      var loc = n.id ? '<a class="co-loc" href="index.html?id=' + esc(encodeURIComponent(n.id)) + '">在列表中定位</a>' : "";
-      var source = n.source ? '<span>' + esc(n.source) + "</span>" : "";
-      return "<tr>" +
-        '<td class="date">' + esc(n.date || "—") + "</td>" +
-        "<td>" + roleTags(n.roles, false) + "</td>" +
-        '<td class="title">' + title + '<div class="sub">' + loc + source + "</div></td>" +
-        '<td class="co-hide-sm">' + esc(n.region || "—") + "</td>" +
-        '<td class="co-hide-sm">' + esc(nameOf(rules["公告类型"] || [], n.ntype)) + "</td>" +
-        '<td class="num co-hide-sm">' + esc(api.moneyText(n.budget)) + "</td>" +
-        "</tr>";
-    }).join("");
-    var pager = "";
-    if (co.notices.length > TPAGE) {
-      pager = '<div class="co-pager">' +
-        (state.tpage > 1 ? '<a class="js" href="' + esc(href({ tpage: state.tpage - 1 })) + '">上一页</a>' : '<span class="off">上一页</span>') +
-        "<span>" + state.tpage + " / " + pages + "</span>" +
-        (state.tpage < pages ? '<a class="js" href="' + esc(href({ tpage: state.tpage + 1 })) + '">下一页</a>' : '<span class="off">下一页</span>') +
-        "</div>";
-    }
-    $("view").innerHTML =
-      '<p><a class="co-back js" href="' + esc(href({ name: "", tpage: 1 })) + '">← 返回单位列表</a></p>' +
-      '<h2 class="co-title">' + esc(co.name) + "</h2>" +
-      alias +
-      "<p>" + roleTags(co.roles, true) + "</p>" +
-      '<p class="co-disclaimer">工商司法数据需商业接口，当前为标讯关联档案。</p>' +
-      '<p class="co-fine">采购人和中标人来自标讯字段，代理机构从公告标题识别。</p>' +
-      '<div class="co-stats">' +
-        '<div class="co-stat"><strong>' + co.count + "</strong><span>次出现</span></div>" +
-        '<div class="co-stat"><strong>' + esc(co.latest || "—") + "</strong><span>最近出现</span></div>" +
-        '<div class="co-stat"><strong>' + esc(co.earliest || "—") + "</strong><span>最早出现</span></div>" +
-        '<div class="co-stat"><strong>' + regs.length + "</strong><span>个地区</span></div>" +
-      "</div>" +
-      '<p class="co-fine">' + esc(budgetSummary(co.notices)) + "</p>" +
-      '<div class="co-split">' +
-        '<section class="co-card"><h3>地区分布</h3>' + regHtml + "</section>" +
-        '<section class="co-card"><h3>产品线与关键词</h3><p class="kw">' + lineHtml + "</p>" + kwHtml + "</section>" +
-      "</div>" +
-      "<h3>关联标讯</h3>" +
-      '<div class="table-wrap co-time"><table><thead><tr>' +
-        "<th>发布</th><th>角色</th><th>标题</th><th class=\"co-hide-sm\">地区</th><th class=\"co-hide-sm\">类型</th><th class=\"co-hide-sm\">预算</th>" +
-        "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      pager;
-    document.title = co.name + " · 查公司";
+    var summary = "公示系统返回 " + results.length + " 家。点开看工商信息。";
+    $("view").innerHTML = '<p class="co-sum">' + esc(summary) + " 来源：" + esc(payload.source || "") +
+      (payload.queried_at ? " · " + esc(payload.queried_at) : "") + "</p>" +
+      results.map(cardHtml).join("");
+    document.title = "查公司 · 共时招标雷达";
   }
 
-  function syncExamples() {
-    var buttons = document.querySelectorAll("#examples button");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].className = buttons[i].getAttribute("data-ex") === state.q.trim() ? "on" : "";
-    }
+  function renderDetail(company, payload) {
+    $("view").innerHTML =
+      '<p><a class="co-back js" href="' + esc(href({ pick: "" })) + '">← 返回结果</a></p>' +
+      '<h2 class="co-title">' + esc(company.name || "未命名主体") + "</h2>" +
+      '<p class="reg-tags">' + tagsHtml(company) + "</p>" +
+      '<p class="co-fine">来源：' + esc(company.source_name || payload.source || "") +
+      (payload.queried_at ? " · 查询于 " + esc(payload.queried_at) : "") + " · " +
+      officialLink(company.source_url || payload.source_home) + "</p>" +
+      '<p class="co-disclaimer">没有抓到的字段显示「暂无」。这里不补写登记信息。</p>' +
+      "<h3>工商信息</h3>" + fieldGrid(company) +
+      peopleTable("股东信息", company.shareholders, "ratio") +
+      peopleTable("主要人员", company.personnel, "title") +
+      placeholders() +
+      tenderSection(company.name);
+    document.title = (company.name || "查公司") + " · 查公司";
   }
 
   function render() {
-    if (failed) return;
-    if (!ready) {
-      $("view").innerHTML = '<p class="co-loading">正在读取标讯…</p>';
-      return;
-    }
     var box = $("q");
     if (box && document.activeElement !== box) box.value = state.q;
-    if (state.name) renderDetail();
-    else renderList();
-    syncExamples();
-    var updated = $("updated");
-    if (updated && meta.updated_at) updated.textContent = "数据更新于 " + meta.updated_at + "（北京时间）";
+    var buttons = document.querySelectorAll("#examples button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].getAttribute("data-ex") === state.q ? "on" : "";
+    }
+    if (!state.q) {
+      cache = null;
+      renderIntro();
+      return;
+    }
+    if (cache && cache.query === state.q) renderPayload(cache);
+    else $("view").innerHTML = '<p class="co-loading">正在查询国家企业信用信息公示系统…</p>';
+  }
+
+  function search(q, push, keepPick) {
+    state.q = String(q || "").trim();
+    if (!keepPick) state.pick = "";
+    var url = href();
+    if (push) history.pushState(null, "", url);
+    else history.replaceState(null, "", url);
+    render();
+    if (!state.q) return;
+    var ticket = ++seq;
+    var endpoint = new URL("api/company", location.href);
+    endpoint.searchParams.set("q", state.q);
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 40000);
+    fetch(endpoint.href, { headers: { "Accept": "application/json" }, signal: controller.signal })
+      .then(function (response) { return response.text(); })
+      .then(function (text) {
+        if (ticket !== seq) return;
+        var payload;
+        try { payload = JSON.parse(text); }
+        catch (err) {
+          payload = {
+            ok: false,
+            code: "static",
+            query: state.q,
+            message: "当前打开的是静态页面，连不上查询服务。请在仓库目录运行 python3 scripts/serve.py，再用 http://127.0.0.1:4173/companies.html 查询。"
+          };
+        }
+        cache = payload;
+        render();
+      })
+      .catch(function () {
+        if (ticket !== seq) return;
+        cache = {
+          ok: false,
+          code: "timeout",
+          query: state.q,
+          message: "公示系统没有在时限内响应，请稍后重试。"
+        };
+        render();
+      })
+      .then(function () { clearTimeout(timer); });
   }
 
   function bind() {
     $("examples").innerHTML = EXAMPLES.map(function (word) {
       return '<button type="button" data-ex="' + esc(word) + '">' + esc(word) + "</button>";
     }).join("");
-    $("examples").onclick = function (e) {
-      var btn = e.target.closest ? e.target.closest("button") : null;
-      if (!btn) return;
-      var word = btn.getAttribute("data-ex") || "";
-      state.q = state.q.trim() === word ? "" : word;
-      state.name = "";
-      state.page = 1;
-      state.tpage = 1;
-      $("q").value = state.q;
-      writeUrl("push");
-      render();
+    $("examples").onclick = function (event) {
+      var button = event.target.closest ? event.target.closest("button") : null;
+      if (!button) return;
+      var word = button.getAttribute("data-ex") || "";
+      $("q").value = word;
+      search(word, true);
     };
-    var qTimer;
-    $("q").addEventListener("input", function () {
-      var value = this.value;
-      clearTimeout(qTimer);
-      qTimer = setTimeout(function () {
-        if (state.name) return;
-        state.q = value;
-        state.page = 1;
-        writeUrl("replace");
-        render();
-      }, 200);
+    $("go").onclick = function () { search($("q").value, true); };
+    $("q").addEventListener("keydown", function (event) {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      search(this.value, true);
     });
-    $("q").addEventListener("keydown", function (e) {
-      if (e.key !== "Enter") return;
-      e.preventDefault();
-      state.q = this.value;
-      state.name = "";
-      state.page = 1;
-      state.tpage = 1;
-      writeUrl("push");
-      render();
-    });
-    $("go").onclick = function () {
-      state.q = $("q").value;
-      state.name = "";
-      state.page = 1;
-      state.tpage = 1;
-      writeUrl("push");
-      render();
-    };
-    $("view").addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest("a.js") : null;
-      if (!a) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      var link = a.getAttribute("href") || "";
-      if (link.indexOf("companies.html") !== 0) return;
-      e.preventDefault();
-      var prev = state.name + "|" + state.page + "|" + state.tpage;
-      history.pushState(null, "", link);
+    $("view").addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest("a.js") : null;
+      if (!link) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      var target = link.getAttribute("href") || "";
+      if (target.indexOf("companies.html") !== 0) return;
+      event.preventDefault();
+      history.pushState(null, "", target);
       readUrl();
       render();
-      if ((state.name + "|" + state.page + "|" + state.tpage) !== prev) window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
     });
     window.addEventListener("popstate", function () {
       readUrl();
-      render();
+      if (cache && cache.query === state.q) render();
+      else search(state.q, false, true);
     });
   }
 
   readUrl();
   bind();
+  if (state.q) search(state.q, false, true);
+  else render();
   Promise.all([
-    fetch("data/tenders.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("数据文件"); return r.json(); }),
-    fetch("config/rules.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("规则文件"); return r.json(); })
+    fetch("data/tenders.json", { cache: "no-cache" }).then(function (response) { if (!response.ok) throw new Error("数据文件"); return response.json(); }),
+    fetch("config/rules.json", { cache: "no-cache" }).then(function (response) { if (!response.ok) throw new Error("规则文件"); return response.json(); })
   ]).then(function (pair) {
     meta = pair[0] || {};
     rules = pair[1] || {};
     companies = api.buildCompanies(meta.items || [], rules);
-    byKey = Object.create(null);
-    companies.forEach(function (co) { byKey[co.key] = co; });
-    ready = true;
-    render();
-  }).catch(function (err) {
-    failed = true;
-    $("updated").textContent = "数据读取失败：" + (err && err.message ? err.message : "未知错误");
-    $("view").innerHTML = '<p class="co-empty">没有读到 data/tenders.json 或 config/rules.json。请用本地网页服务打开，不要直接双击文件。</p>';
+    companies.forEach(function (company) { byKey[company.key] = company; });
+    tendersReady = true;
+    var updated = $("updated");
+    if (updated) updated.textContent = meta.updated_at ? "数据更新于 " + meta.updated_at + "（北京时间）" : "暂无更新时间";
+    if (cache && cache.ok) render();
+  }).catch(function () {
+    var updated = $("updated");
+    if (updated && !tendersReady) updated.textContent = "标讯文件没读到，工商查询仍可使用。";
   });
 }
