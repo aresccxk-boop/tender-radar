@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 03:24",
+  "updated_at": "2026-12-10 20:00",
   "timezone": "Asia/Shanghai",
   "runner": "github-actions",
   "sources": [
@@ -8,24 +8,24 @@
       "name": "广东省公共资源交易平台",
       "status": "ok",
       "listed": 834,
-      "kept": 15,
-      "note": "列表 834 条，标题命中 15 条，补详情 15 条"
+      "kept": 16,
+      "note": "列表 834 条，标题命中 16 条，补详情 16 条"
     },
     {
       "id": "henan",
       "name": "河南省政府采购网",
-      "status": "ok",
-      "listed": 536,
-      "kept": 1,
-      "note": "列表 536 条，标题命中 1 条，补详情 1 条"
+      "status": "fail",
+      "listed": 0,
+      "kept": 0,
+      "note": "栏目超时：采购意向、招标公告、更正、结果中标"
     },
     {
       "id": "ggzy",
       "name": "全国公共资源交易平台",
       "status": "ok",
-      "listed": 352,
-      "kept": 313,
-      "note": "32 省近 120 天按省翻页。列表 352 条，本轮新收录 313 条，补详情 50 条，进度 1408/1408。未重新抓到的旧公告会保留，不会退回只翻前两页。"
+      "listed": 5476,
+      "kept": 5099,
+      "note": "32 省近 120 天按省翻页。列表 5476 条，本轮新收录 5099 条，补详情 50 条，进度 1408/1408。未重新抓到的旧公告会保留，不会退回只翻前两页。"
     },
     {
       "id": "ccgp",
@@ -52,8 +52,104 @@
       "note": "HTTP 403，WAF 拒绝"
     }
   ],
-  "count": 12880,
+  "count": 12926,
   "items": [
+    {
+      "id": "c0d286450ed4ee7e",
+      "title": "石楼中学理化生实验室设备采购项目合同",
+      "buyer": "石楼中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-10",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0203/20261210/00148a6096a5a25a90b001a25da8d7fc520f.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "招标公告",
+      "keywords": [
+        "理化生实验室"
+      ]
+    },
+    {
+      "id": "255e0e77ba686d9f",
+      "title": "晋中职业技术学院车辆工程系智慧教室建设及虚拟仿真实训室建设项目询价结果公告",
+      "buyer": "晋中职业技术学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-10",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0202/20261210/00148a6096a5a25a90b001a25e29699c61e7.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "976c770c5bb786bb",
+      "title": "四川省成都市郫都区第一中学郫都区科创小学智慧黑板等采购项目招标公告",
+      "buyer": "四川省成都市郫都区第一中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-10",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261210/005118abeed65dce42eea080a75b7be16181.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "e4c00fab56a51418",
+      "title": "佛山大学佛山大学智慧教室设备更新的合同公告",
+      "buyer": "佛山大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-10",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a25da8ad93271&projectCode=440601-2026-03495&bizCode=3881&siteCode=440600&publishDate=20261210095425&source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangdong",
+      "city": "佛山市",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ],
+      "summary": "采购项目名称：佛山大学智慧教室设备更新 采购计划编号：440601-2026-03495 公告性质：正常公告 一、合同编号 YJHX-FZC20260080 二、合同名称 佛山大学智慧教室设备更新 三、项目编号 440601-2026-03495 四、项目名称 佛山大学智慧教室设备更新 五、合同主体 采购人(甲方)：佛山大学 地址：佛山市禅城区江湾一路18号"
+    },
+    {
+      "id": "51b7d415fa7d79d4",
+      "title": "黔西市2026年16所学校实验室建设及智慧教室建设项目采购公告招标公告",
+      "buyer": "年16所学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "贵州公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/520000/0201/20261209/005228a0b9cd2f904d0f8d09fdbdeead4e0f.html",
+      "region": "national",
+      "city": "",
+      "province": "贵州",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
     {
       "id": "465a565a80a061b7",
       "title": "黑龙江冰雪体育职业学院人工智能实训室升级改造项目中标（成交）结果公告",
@@ -71,6 +167,44 @@
       "type_hint": "结果中标",
       "keywords": [
         "人工智能实训"
+      ]
+    },
+    {
+      "id": "2c8b392bcfd80fba",
+      "title": "黑龙江农业经济职业学院信息工程系人工智能实训室（第二批职教央财增值性评价）(三次)竞争性磋商公告",
+      "buyer": "黑龙江农业经济职业学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "黑龙江公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/230000/0201/20261209/65019ff977bad78e29e852bf5d036259.html",
+      "region": "national",
+      "city": "",
+      "province": "黑龙江",
+      "type_hint": "招标公告",
+      "keywords": [
+        "人工智能实训"
+      ]
+    },
+    {
+      "id": "cf6bc473d7c423bf",
+      "title": "阳城县第二中学校公开招标阳城县第二中学校精品录播教室装备工程结果公告",
+      "buyer": "阳城县第二中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0201/20261209/3ab15f734e3dabe206a5bfa693e602bf.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "结果中标",
+      "keywords": [
+        "录播教室"
       ]
     },
     {
@@ -92,6 +226,216 @@
         "智慧黑板"
       ],
       "summary": "全国公共资源交易平台 银川市金凤区教育局2026年银川市第三十二中学、第三十五中学智慧黑板、实验室及功能室设备采购项目招标公告 发布时间：2026-12-09 17:49 信息来源： 宁夏公共资源交易服务平台 原文链接地址 一、项目基本情况 采购计划编号： 2026NCZ(YC)007225 项目编号： NXZY-2026-ZC-007 项目名称： 银川市金"
+    },
+    {
+      "id": "91c48a2596cfb265",
+      "title": "西南大学28教智慧教室采购成交公告",
+      "buyer": "西南大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "重庆公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/500000/0201/20261209/2c8382a49fdb017f01a25852582a67b0.html",
+      "region": "national",
+      "city": "",
+      "province": "重庆",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "75bf67a1f2428c3b",
+      "title": "襄州区第八中学创客教室集中采购项目第二次公告",
+      "buyer": "襄州区第八中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "湖北公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/420000/0201/20261209/585303df3aa060331589544f262b95ef.html",
+      "region": "national",
+      "city": "",
+      "province": "湖北",
+      "type_hint": "招标公告",
+      "keywords": [
+        "创客教室"
+      ]
+    },
+    {
+      "id": "98ed5162028c3f87",
+      "title": "肇东市教育局肇东市教育系统采购智慧黑板项目(三次)结果更正公告（第二次）",
+      "buyer": "肇东市教育局",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "黑龙江公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/230000/0201/20261209/7247c12a32b5921065bf244fceb58271.html",
+      "region": "national",
+      "city": "",
+      "province": "黑龙江",
+      "type_hint": "更正",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "ed79d6b079c755f7",
+      "title": "肇东市教育局肇东市教育系统采购智慧黑板项目(三次)结果更正公告（第三次）",
+      "buyer": "肇东市教育局",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "黑龙江公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/230000/0201/20261209/5812c222ed4669327ccf8ee22cefc985.html",
+      "region": "national",
+      "city": "",
+      "province": "黑龙江",
+      "type_hint": "更正",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "3d55b3404a6409c4",
+      "title": "美姑县教育体育和科学技术局（第一批）智慧黑板更新改造采购项目竞争性谈判公告",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/250587b77b06c2abdc0712c56306ef71.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "8a9e86ec37fc65c4",
+      "title": "网络攻防创新实验室(二次)结果公告（采购包1）",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "湖南公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0201/20261209/ca0c7d595e447a36c134c5ff980d2b03.html",
+      "region": "national",
+      "city": "",
+      "province": "湖南",
+      "type_hint": "结果中标",
+      "keywords": [
+        "创新实验室"
+      ]
+    },
+    {
+      "id": "d6d809c78e608e16",
+      "title": "福州闽侯良存华侨学校理化生实验室采购(二次)公开招标招标公告",
+      "buyer": "福州闽侯良存华侨学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "福建公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/350000/0201/20261209/27b23840c41ba13241b7fee50d2a19b1.html",
+      "region": "national",
+      "city": "",
+      "province": "福建",
+      "type_hint": "招标公告",
+      "keywords": [
+        "理化生实验室"
+      ]
+    },
+    {
+      "id": "bd0905fdc7639b1c",
+      "title": "滑县第二高级中学理化生实验室设备及配套设施购置项目二次竞争性磋商公告",
+      "buyer": "滑县第二高级中学",
+      "budget": 1374467.08,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "2026-12-21",
+      "source": "河南公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://ggzy.anyang.gov.cn/ayggzy/jyxx/001002/001002002/20261209/cfbca132-26fd-4b08-87f0-fdea90970f73.html",
+      "region": "henan",
+      "city": "安阳",
+      "province": "河南",
+      "type_hint": "招标公告",
+      "keywords": [
+        "理化生实验室"
+      ],
+      "summary": "全国公共资源交易平台 滑县第二高级中学理化生实验室设备及配套设施购置项目二次竞争性磋商公告 发布时间：2026-12-09 15:10 信息来源： 滑县公共资源交易中心 原文链接地址 公告内容文档 项目概况 滑县第二高级中学理化生实验室设备及配套设施购置项目 招标项目的潜在投标人应在 《全国公共资源交易平台（河南省·滑县）》网站 获取招标文件，并于 2026"
+    },
+    {
+      "id": "321465c9b0cae0b6",
+      "title": "浦东新区大数据创新实验室平台服务项目的中标（成交）结果公告",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "上海公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/310000/0202/20261209/003102455b4959fe32e4ad3ac2de4dd4cab9.html",
+      "region": "national",
+      "city": "",
+      "province": "上海",
+      "type_hint": "结果中标",
+      "keywords": [
+        "创新实验室"
+      ]
+    },
+    {
+      "id": "d9a3b19d2ea25fd0",
+      "title": "浙江求是招标代理有限公司关于浙江警官职业学院刑事执行专业群智慧教室硬件升级改造的废标公告",
+      "buyer": "浙江警官职业学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "浙江公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/330000/0201/20261209/3f13efc1e1a1eb50fe13210b007b7f28.html",
+      "region": "national",
+      "city": "",
+      "province": "浙江",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "6363637d73554407",
+      "title": "泰兴市初中理化生实验室设备采购项目 更正公告(四)",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "江苏公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/320000/0204/20261209/0032351b4ef5504f47afbbf86a840c19e9da.html",
+      "region": "national",
+      "city": "",
+      "province": "江苏",
+      "type_hint": "更正",
+      "keywords": [
+        "理化生实验室"
+      ]
     },
     {
       "id": "1d64c640b929dba8",
@@ -134,16 +478,73 @@
       "summary": "采购计划编号：441900009-2026-00955 一、采购人 东莞松山湖高新技术产业开发区管理委员会（宣传教育文体旅游局） 二、采购计划编号 441900009-2026-00955 三、采购计划名称 松山湖融媒体创新实验室2027-2028年年度运维服务 四、采购品目名称 其他服务 五、采购预算金额（元） ¥2,690,000.00 六、需求时间 七"
     },
     {
-      "id": "4eba6d8406ecb7be",
-      "title": "开封大学智慧教室建设项目（二次）-竞争性谈判公告",
-      "buyer": "开封大学",
+      "id": "d51f140c16c4630d",
+      "title": "晋城职业技术学院精品录播智慧教室项目的终止公告",
+      "buyer": "晋城职业技术学院",
       "budget": null,
       "winner": "",
       "publish_date": "2026-12-09",
       "deadline": "",
-      "source": "河南省政府采购网",
-      "source_id": "henan",
-      "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2057808&channelCode=H620101",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0201/20261209/a6c6b1be43d3e8f6e822f2116caa6425.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "b2c0953f46421d48",
+      "title": "晋城职业技术学院精品录播智慧教室项目的终止公告",
+      "buyer": "晋城职业技术学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0204/20261209/00148a609b10a250e32801a259f9ced462de.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "更正",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "6c2dedf7ab256708",
+      "title": "扎赉特旗巴达尔胡中心学校薄改智慧黑板采购(二次)中标（成交）结果公告",
+      "buyer": "扎赉特旗巴达尔胡中心学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "内蒙古公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/150000/0201/20261209/3f9303568f2553a79567d48670f75465.html",
+      "region": "national",
+      "city": "",
+      "province": "内蒙古",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "e625e5791ebd5b24",
+      "title": "开封大学智慧教室建设项目（二次）-竞争性谈判公告",
+      "buyer": "开封大学",
+      "budget": 1266613.75,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "2026-12-16",
+      "source": "河南公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0201/20261209/0efda614c293c2599d8438f9f80974d9.html",
       "region": "henan",
       "city": "开封",
       "province": "河南",
@@ -151,7 +552,444 @@
       "keywords": [
         "智慧教室"
       ],
-      "summary": "河南省政府采购网 河南省政府采购网 您好，欢迎访问河南省政府采购网！ 服务热线：0371-65808207、0371-65808480 进入适老模式 无障碍阅读 首页 工作动态 通知公告 采购信息 购买服务 开标信息 监督管理 政策法规 政策解读 操作指南 文件下载 公众咨询 开封大学智慧教室建设项目（二次）-竞争性谈判公告 发布机构： 开封大学 发布日期："
+      "summary": "全国公共资源交易平台 开封大学智慧教室建设项目（二次）-竞争性谈判公告 发布时间：2026-12-09 15:43 信息来源： 原文链接地址 公告内容文档 中小微企业融资申请 项目概况 开封大学智慧教室建设项目 招标项目的潜在投标人应在 《开封市公共资源交易信息网》电子交易系统。 获取招标文件，并于 2026年12月16日09时30分 （北京时间）前递交响应"
+    },
+    {
+      "id": "b7f0628f14ee4228",
+      "title": "布拖县教育体育和科学技术局布拖县智慧黑板采购项目竞争性磋商公告",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/a5ada07086c7e91e5ecba0f3d8c1172e.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "c8238b9a5e27bb35",
+      "title": "山阳县高坝店镇九年制学校理化生实验室装配项目采购更正公告（第二次）",
+      "buyer": "山阳县高坝店镇九年制学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "陕西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/610000/0201/20261209/81dd9ee172cff90ef81f5d8ba1a6ba40.html",
+      "region": "national",
+      "city": "",
+      "province": "陕西",
+      "type_hint": "更正",
+      "keywords": [
+        "理化生实验室"
+      ]
+    },
+    {
+      "id": "468767082cc502cb",
+      "title": "富顺县教育和体育局中小学第一批智慧黑板更新改造项目结果更正公告（第一次）",
+      "buyer": "富顺县教育和体育局",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/f7374663a960bd45576b3b2384765bf1.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "更正",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "1b2139ffcdcf6c42",
+      "title": "安徽省舒城第二中学（本部）智慧黑板采购项目公开招标公告",
+      "buyer": "安徽省舒城第二中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "安徽公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/340000/0201/20261209/0034cc4f7e92fef14e9ca5e97f46c0f921cc.html",
+      "region": "national",
+      "city": "",
+      "province": "安徽",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "0c566abab4220a3a",
+      "title": "太原科技大学竞争性谈判太原科技大学智慧教室升级改造建设项目的终止公告",
+      "buyer": "太原科技大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0201/20261209/dfb3ac70d57aec7122e1aa8b30776a7b.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "e282b1a0f40166c7",
+      "title": "大同市逸夫小学校精品录播教室采购项目合同",
+      "buyer": "大同市逸夫小学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0203/20261209/00148a609b10a250e32801a259d09b485dec.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "招标公告",
+      "keywords": [
+        "录播教室"
+      ]
+    },
+    {
+      "id": "a78f3dee7772b626",
+      "title": "四川省高县中学校高县中学校2026年学校交互式多媒体教学设备（智慧黑板）采购安装项目中标（成交）结果公告",
+      "buyer": "四川省高县中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/19b3ba922499351fb319a3c390d87d1e.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "22f921733d2d3c10",
+      "title": "四川省遂宁市第一和第二中学校智慧黑板项目竞争性谈判公告",
+      "buyer": "四川省遂宁市第一和第二中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/3a26f8f63ad56ac6669deb5b3920d003.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "bd2a31706d5879d3",
+      "title": "四川省宜宾市第六中学校宜宾市六中利民路校区智慧教室、智能实验室设备采购项目中标（成交）结果公告",
+      "buyer": "四川省宜宾市第六中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/40d921eda4f7ec2fe0633964a3479774.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "dc7c06b5e25f00bd",
+      "title": "南通市第一初级中学智慧黑板采购项目成交公告采购包1",
+      "buyer": "南通市第一初级中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "江苏公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/320000/0202/20261209/00328c15b4e94b644295a176d44ca5fa9452.html",
+      "region": "national",
+      "city": "",
+      "province": "江苏",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "8d5b6c6dffcdeab5",
+      "title": "南通市第一初级中学智慧黑板采购项目成交公告",
+      "buyer": "南通市第一初级中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "江苏公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/320000/0201/20261209/c43f27b6114140913b9fe84c6e73169c.html",
+      "region": "national",
+      "city": "",
+      "province": "江苏",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "187efcc891778b8c",
+      "title": "剑阁县教育局剑阁县第一批交互式多媒体教学设备（智慧黑板）更新改造项目招标公告",
+      "buyer": "剑阁县教育局",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/3aa11251b33ebcd75d0b5c93f20d5091.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "c20db26b4767652e",
+      "title": "创客实验室和生物实验室设备（第二次）(KZQ26A00796)询价公告",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "重庆公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/500000/0201/20261209/0050fcb3f5c898b04b3687d9f2fc828ec0f2.html",
+      "region": "national",
+      "city": "",
+      "province": "重庆",
+      "type_hint": "招标公告",
+      "keywords": [
+        "生物实验室"
+      ]
+    },
+    {
+      "id": "e7656cf7d64069d1",
+      "title": "冕宁县第二中学校采购学生课桌凳及智慧黑板等教学设备采购更正公告（第二次）",
+      "buyer": "冕宁县第二中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/dfc88468b99e6f0ad12de4ff93b857a6.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "更正",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "bc4a6afa6c4736cd",
+      "title": "冕宁县教育和体育局冕宁县中小学校2026年（第一批）智慧黑板更新改造采购竞争性谈判公告",
+      "buyer": "冕宁县教育和体育局",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0201/20261209/b8d8c64e92f3b6441ade26c4bcc2b0d4.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "2eaad2e0bdba3d73",
+      "title": "六横镇中心小学创客教室设备采购合同",
+      "buyer": "六横镇中心小学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "浙江公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/330000/0203/20261209/00338578fe2d94534023870b0b085574babb.html",
+      "region": "national",
+      "city": "",
+      "province": "浙江",
+      "type_hint": "结果中标",
+      "keywords": [
+        "创客教室"
+      ]
+    },
+    {
+      "id": "67559f7b994208ce",
+      "title": "人工智能实验室建设项目",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0203/20261209/005179f2d2916419408eb5abd4f36292872b.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "结果中标",
+      "keywords": [
+        "人工智能实验室"
+      ]
+    },
+    {
+      "id": "ad838b26f1d3d98f",
+      "title": "云南省楚雄第一中学物理、生物实验室配套设备采购项目中标结果公告",
+      "buyer": "云南省楚雄第一中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "云南公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/530000/0201/20261209/98fd5f52a9e9084b3366fe9d5a320512.html",
+      "region": "national",
+      "city": "",
+      "province": "云南",
+      "type_hint": "结果中标",
+      "keywords": [
+        "生物实验室"
+      ]
+    },
+    {
+      "id": "eea16d3939199e80",
+      "title": "临汾第三中学校智慧黑板采购项目合同",
+      "buyer": "临汾第三中学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "山西公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0203/20261209/00148a609b10a250e32801a259fe6bdb6328.html",
+      "region": "national",
+      "city": "",
+      "province": "山西",
+      "type_hint": "招标公告",
+      "keywords": [
+        "智慧黑板"
+      ]
+    },
+    {
+      "id": "2f5b955360356731",
+      "title": "临床医学院第一附属医院智慧教室改造项目(二次)",
+      "buyer": "临床医学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "四川公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/510000/0203/20261209/0051e9abc23acc2f45c5b7a917711c78f0f7.html",
+      "region": "national",
+      "city": "",
+      "province": "四川",
+      "type_hint": "结果中标",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "521b592fb0dd9952",
+      "title": "中国科学院武汉岩土力学研究所数字化实验室公共服务门户平台采购项目成交公告",
+      "buyer": "中国科学院",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "湖北公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/420000/0201/20261209/2c8382a39fdb018a01a259bfda9c012a.html",
+      "region": "national",
+      "city": "",
+      "province": "湖北",
+      "type_hint": "结果中标",
+      "keywords": [
+        "数字化实验室"
+      ]
+    },
+    {
+      "id": "16135955baf09570",
+      "title": "上海交通大学白泽数据质控平台和白泽数据质控系统、微生物实验室家具、细胞培养与制备系统（二期）-分包1：白泽数据质控平台和白泽智能监控系统流标公告",
+      "buyer": "上海交通大学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "上海公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/310000/0201/20261209/2c8382a39fdb018a01a259380f377c73.html",
+      "region": "national",
+      "city": "",
+      "province": "上海",
+      "type_hint": "招标公告",
+      "keywords": [
+        "生物实验室"
+      ]
+    },
+    {
+      "id": "e326130c19ac963f",
+      "title": "MEMS传感器实验室研发设备购置及平台建设项目中标结果公示",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-09",
+      "deadline": "",
+      "source": "广东公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/440000/0104/20261209/0044ddf1208b12ba4456883fb97e0196d52c.html",
+      "region": "guangdong",
+      "city": "",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "传感器"
+      ]
     },
     {
       "id": "9f42f61e2b8b5f92",
@@ -327,7 +1165,7 @@
       ]
     },
     {
-      "id": "c572660a7ec0f6ef",
+      "id": "3c4c46c26efa5561",
       "title": "融创楼智慧教室一体化建设",
       "buyer": "",
       "budget": null,
@@ -336,7 +1174,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261208/0043d79134522e5c43159a7b51613f998a66.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261208/0043cf2200c6131b4b148c66cb48b9c981f3.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -501,7 +1339,7 @@
       ]
     },
     {
-      "id": "f82c56df2c55bd2b",
+      "id": "10e21062f1808e5f",
       "title": "济宁市第十三中学桃源校区物理、生物、化学实验室装配成交结果公告更正公告",
       "buyer": "济宁市第十三中学",
       "budget": null,
@@ -510,7 +1348,7 @@
       "deadline": "",
       "source": "山东公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0201/20261208/3395b79ea16e6591289f168d9658b3c5.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0201/20261208/05d5b30d0d054765ac2ab120f88d707a.html",
       "region": "national",
       "city": "",
       "province": "山东",
@@ -730,6 +1568,25 @@
       ]
     },
     {
+      "id": "2bf86ba2559dca07",
+      "title": "山东省烟台第二中学烟台二中新建芝罘校区理化生实验室与音乐专用教室工程施工（政府采购工程、面向中小企业）更正公告",
+      "buyer": "山东省烟台第二中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-08",
+      "deadline": "",
+      "source": "山东公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/370000/0201/20261208/4cbcc0250b073de88e1f813be3d072d2.html",
+      "region": "national",
+      "city": "",
+      "province": "山东",
+      "type_hint": "更正",
+      "keywords": [
+        "理化生实验室"
+      ]
+    },
+    {
       "id": "9b9b6b123524b378",
       "title": "安达市六一小学智慧黑板中标（成交）结果公告",
       "buyer": "安达市六一小学",
@@ -860,6 +1717,25 @@
       "type_hint": "更正",
       "keywords": [
         "智慧黑板"
+      ]
+    },
+    {
+      "id": "fb54b9c64873c6e7",
+      "title": "五河县职业技术学校普职融通理化生实验室建设项目合同备案",
+      "buyer": "五河县职业技术学校",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-08",
+      "deadline": "",
+      "source": "安徽公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/340000/0203/20261208/0034f7c6760279154b1a8a565708d9abffee.html",
+      "region": "national",
+      "city": "",
+      "province": "安徽",
+      "type_hint": "结果中标",
+      "keywords": [
+        "理化生实验室"
       ]
     },
     {
@@ -3959,25 +4835,6 @@
       ]
     },
     {
-      "id": "2866bd8514ef7961",
-      "title": "太原科技大学竞争性谈判太原科技大学智慧教室升级改造建设项目的终止公告",
-      "buyer": "太原科技大学",
-      "budget": null,
-      "winner": "",
-      "publish_date": "2026-12-02",
-      "deadline": "",
-      "source": "山西公共资源交易中心",
-      "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/140000/0201/20261202/2423687e82fa472104ae824112f03da4.html",
-      "region": "national",
-      "city": "",
-      "province": "山西",
-      "type_hint": "招标公告",
-      "keywords": [
-        "智慧教室"
-      ]
-    },
-    {
       "id": "c18cc05a2f1c9671",
       "title": "太原科技大学竞争性谈判太原科技大学智慧教室升级改造建设项目的终止公告",
       "buyer": "太原科技大学",
@@ -6423,7 +7280,7 @@
       "summary": "全国公共资源交易平台 第一师第二中学（高中部）2026年办学条件提升与设施更新项目-智慧黑板、速印机等设备中标(成交)结果公告 发布时间：2026-11-28 19:25 信息来源： 原文链接地址 ? 一、项目编号： B1S[2026]3314号-001 二、项目名称： 第一师第二中学（高中部）2026年办学条件提升与设施更新项目-智慧黑板、速印机等设备 三"
     },
     {
-      "id": "7db80ab6713cfce2",
+      "id": "174e7449a33b21a1",
       "title": "湖南工业大学交通与电气工程学院轨道交通产业大楼智慧教室采购项目",
       "buyer": "湖南工业大学",
       "budget": null,
@@ -6432,7 +7289,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261128/00437bac4359e30b428182989939ccd357ab.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261128/0043e22d9cd91b6b4634aacad3d81ee1ad50.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -7895,6 +8752,25 @@
       "type_hint": "招标公告",
       "keywords": [
         "智慧黑板"
+      ]
+    },
+    {
+      "id": "eb23642e22103c34",
+      "title": "网络攻防创新实验室",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-11-26",
+      "deadline": "",
+      "source": "湖南公共资源交易中心",
+      "source_id": "ggzy",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261126/00432ad30fe297374447b7e7ea310692014b.html",
+      "region": "national",
+      "city": "",
+      "province": "湖南",
+      "type_hint": "结果中标",
+      "keywords": [
+        "创新实验室"
       ]
     },
     {
@@ -13675,7 +14551,7 @@
       ]
     },
     {
-      "id": "635562ccd0101077",
+      "id": "2948362bbb883f96",
       "title": "智慧教室教学设备采购（系统集成）",
       "buyer": "",
       "budget": null,
@@ -13684,7 +14560,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261118/004376e1bb0c857d4658a95aa3c26a384c33.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0203/20261118/00435c442daab2ee4a10ae3fd78fdb9648f7.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -49115,7 +49991,7 @@
       ]
     },
     {
-      "id": "8a46473212c227fb",
+      "id": "325292ae546de9b8",
       "title": "长沙师范学院融创楼智慧教室一体化建设结果公告（采购包1）",
       "buyer": "长沙师范学院",
       "budget": null,
@@ -49124,7 +50000,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261028/00431d899a81f52c425281b43d9f2c8bebe9.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261028/0043891e69ac931f4ea18b6010d01948564a.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -66967,7 +67843,7 @@
       ]
     },
     {
-      "id": "e3944b6b5ec97225",
+      "id": "0ebcfb99bb423571",
       "title": "湖南工业大学交通与电气工程学院轨道交通产业大楼智慧教室采购项目结果公告（采购包1）",
       "buyer": "湖南工业大学",
       "budget": null,
@@ -66976,7 +67852,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261021/0043f1394c5853ac4be793d305967f2a2b30.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261021/0043b8e9017d38cd4c55b9bb354197e61699.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -77921,7 +78797,7 @@
       ]
     },
     {
-      "id": "8af9ddbb3ea965ca",
+      "id": "9c8ff7436e972277",
       "title": "湖南城市学院网络攻防创新实验室结果公告（采购包2）",
       "buyer": "湖南城市学院",
       "budget": null,
@@ -77930,7 +78806,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261016/0043928099a45c364e5fa77e8b9b024b0a36.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261016/0043a238b85a7a454453b000dbb605ebe903.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -89073,7 +89949,7 @@
       ]
     },
     {
-      "id": "9640522cbdcdc3a8",
+      "id": "66afa538260ec87a",
       "title": "湖南生物机电职业技术学院智慧教室教学设备采购（系统集成）结果公告（采购包1）",
       "buyer": "湖南生物机电职业技术学院",
       "budget": null,
@@ -89082,7 +89958,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261013/0043587732e98dc7484e847e2e17e237325b.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0202/20261013/0043ae0272ee0caf48eaac7acf829b1acb80.html",
       "region": "national",
       "city": "",
       "province": "湖南",
@@ -101364,7 +102240,7 @@
       ]
     },
     {
-      "id": "10a55731550da9a1",
+      "id": "10bb99cbbf86f186",
       "title": "易门县教育系统智慧黑板、云桌面电脑采购项目中标结果公告",
       "buyer": "",
       "budget": null,
@@ -101373,7 +102249,7 @@
       "deadline": "",
       "source": "云南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/530000/0201/20261009/5dd746ed5337c0619b534c59dbbe21c3.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/530000/0202/20261009/0053eaed5220bfbd4972bf257a29fa6c4f74.html",
       "region": "national",
       "city": "",
       "province": "云南",
@@ -144704,7 +145580,7 @@
       ]
     },
     {
-      "id": "1f455af6c99c1440",
+      "id": "acb522367b73bbc2",
       "title": "湖南工业大学交通与电气工程学院轨道交通产业大楼智慧教室采购项目公开招标招标公告",
       "buyer": "湖南工业大学",
       "budget": null,
@@ -144713,7 +145589,7 @@
       "deadline": "",
       "source": "湖南公共资源交易中心",
       "source_id": "ggzy",
-      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0201/20260917/004305393831fba34eedb71f16ac21f1d038.html",
+      "url": "https://www.ggzy.gov.cn/information/deal/html/a/430000/0201/20260917/0043e1506d61ff7f40a590a43c4031569440.html",
       "region": "national",
       "city": "",
       "province": "湖南",
