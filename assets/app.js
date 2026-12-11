@@ -78,7 +78,7 @@
 
   function blankState() {
     return {
-      q: "", view: "", line: [], region: [], city: [], stage: [], ntype: [],
+      q: "", view: "", id: "", line: [], region: [], city: [], stage: [], ntype: [],
       budget: [], due: "any", pub: "any", sort: "publish", dir: "desc", page: 1, ps: 50
     };
   }
@@ -341,6 +341,7 @@
   function filtered() {
     var groups = queryGroups(state.q);
     return enriched.filter(function (item) {
+      if (state.id && item.id !== state.id) return false;
       if (state.line.length && !state.line.some(function (id) { return item.lines.indexOf(id) >= 0; })) return false;
       if (!regionOk(item)) return false;
       if (!stageOk(item.stage)) return false;
@@ -375,6 +376,7 @@
     state = blankState();
     state.q = p.get("q") || "";
     state.view = p.get("view") || "";
+    state.id = p.get("id") || "";
     state.line = split(p.get("line"));
     state.region = split(p.get("region"));
     state.city = split(p.get("city"));
@@ -389,7 +391,7 @@
     var ps = parseInt(p.get("ps") || "50", 10);
     state.ps = ps === 30 || ps === 100 ? ps : 50;
     if (state.view && !p.get("line") && !p.get("region") && !p.get("ntype") && !p.get("due") && !p.get("pub")) {
-      applyViewPatch(state.view, false);
+      applyViewPatch(state.view, true);
     }
   }
 
@@ -399,6 +401,7 @@
     var p = new URLSearchParams();
     if (state.q) p.set("q", state.q);
     if (state.view) p.set("view", state.view);
+    if (state.id) p.set("id", state.id);
     ["line", "region", "city", "stage", "ntype", "budget"].forEach(function (k) {
       if (state[k].length) p.set(k, state[k].join(","));
     });
@@ -412,20 +415,22 @@
     history.replaceState(null, "", qs ? "?" + qs : location.pathname);
   }
 
-  function applyViewPatch(id) {
+  function applyViewPatch(id, keepId) {
     var view = VIEWS.filter(function (v) { return v.id === id; })[0];
     if (!view) return;
     var keepQ = state.q;
     var ps = state.ps;
+    var savedId = keepId ? state.id : "";
     state = blankState();
     state.q = keepQ;
     state.ps = ps;
+    state.id = savedId;
     state.view = id;
     var patch = view.patch;
     Object.keys(patch).forEach(function (k) { state[k] = Array.isArray(patch[k]) ? patch[k].slice() : patch[k]; });
   }
 
-  function dropView() { state.view = ""; }
+  function dropView() { state.view = ""; state.id = ""; }
 
   function renderChecks(el, options, selectedIds, multi) {
     el.innerHTML = options.map(function (opt) {
@@ -513,7 +518,7 @@
           '<td class="line">' + item.lines.map(function (id) { return '<span class="tag">' + esc(nameOf(rules["产品线"] || [], id)) + "</span>"; }).join("") + "</td>" +
           '<td class="stage">' + esc(stageName) + "</td>" +
           '<td class="type"><span class="tag' + (item.ntype === "award" ? " award" : "") + '">' + esc(ntypeName) + "</span></td>" +
-          '<td class="buyer">' + (item.buyer ? highlight(item.buyer, groups) : "—") + "</td>" +
+          '<td class="buyer">' + (item.buyer ? '<a href="companies.html?name=' + esc(encodeURIComponent(item.buyer)) + '">' + highlight(item.buyer, groups) + "</a>" : "—") + "</td>" +
           '<td class="num">' + esc(moneyText(item.budget)) + "</td>" +
           '<td class="date">' + esc(item.publish_date || "—") + "</td>" +
           '<td class="date due ' + due.cls + '">' + esc(due.text) + "</td>" +
@@ -533,6 +538,7 @@
     });
     $("count").textContent = String(list.length);
     $("sum").textContent = known ? "预算合计 " + moneyText(sum) + "（" + known + " 条有金额）" : "";
+    if ($("focus-note")) $("focus-note").textContent = state.id ? "当前只显示这一条。清空筛选可回到全部公告。" : "";
     $("picked").textContent = picked ? "已选 " + picked + " 条" : "";
     $("copy-text").textContent = picked ? "复制摘要（" + picked + "）" : "复制摘要";
   }
@@ -662,6 +668,7 @@
   function filterDescription() {
     var bits = [];
     if (state.q) bits.push("关键词「" + state.q + "」");
+    if (state.id) bits.push("单条定位");
     if (state.view) {
       var view = VIEWS.filter(function (v) { return v.id === state.view; })[0];
       if (view) bits.push(view.name);
