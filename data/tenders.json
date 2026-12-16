@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 09:36",
+  "updated_at": "2026-12-16 18:17",
   "timezone": "Asia/Shanghai",
   "runner": "github-actions",
   "sources": [
@@ -7,25 +7,25 @@
       "id": "gd",
       "name": "广东省公共资源交易平台",
       "status": "ok",
-      "listed": 831,
-      "kept": 11,
-      "note": "列表 831 条，标题命中 11 条，补详情 11 条"
+      "listed": 832,
+      "kept": 13,
+      "note": "列表 832 条，标题命中 13 条，补详情 13 条"
     },
     {
       "id": "henan",
       "name": "河南省政府采购网",
-      "status": "ok",
-      "listed": 533,
+      "status": "fail",
+      "listed": 460,
       "kept": 0,
-      "note": "列表 533 条，标题命中 0 条，补详情 0 条"
+      "note": "栏目超时：更正"
     },
     {
       "id": "ggzy",
       "name": "全国公共资源交易平台",
       "status": "ok",
-      "listed": 553,
-      "kept": 514,
-      "note": "32 省近 120 天按省翻页。列表 553 条，本轮新收录 514 条，补详情 50 条，进度 1408/1408。未重新抓到的旧公告会保留，不会退回只翻前两页。"
+      "listed": 0,
+      "kept": 0,
+      "note": "18 小时内 32 省已翻完（1408/1408），本轮不重复请求。已收录的公告会保留。。未重新抓到的旧公告会保留，不会退回只翻前两页。"
     },
     {
       "id": "ccgp",
@@ -52,8 +52,67 @@
       "note": "HTTP 403，WAF 拒绝"
     }
   ],
-  "count": 12255,
+  "count": 12258,
   "items": [
+    {
+      "id": "56d976bfde951104",
+      "title": "深圳市中医院光明院区智慧教室建设项目意向公开",
+      "buyer": "",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-16",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=f6bc1a91-a219-4138-aac4-206d76d80e7a&projectCode=6911b4ae4a4abaf626db8df41d554159&bizCode=3811&siteCode=440300&publishDate=20261216085315&source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangdong",
+      "city": "深圳市",
+      "province": "广东",
+      "type_hint": "采购意向",
+      "keywords": [
+        "智慧教室"
+      ]
+    },
+    {
+      "id": "7ed241c8b232301c",
+      "title": "【初始合同】深圳创新高级中学物理实验室设备设施合同公示",
+      "buyer": "深圳创新高级中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-16",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=c3dd64e6-4522-4840-a588-303041776ebf&projectCode=SZCG2026001615&bizCode=3881&siteCode=440300&publishDate=20261216160612&source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangdong",
+      "city": "深圳市",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "物理实验室"
+      ],
+      "summary": "合同编号：CSHT-SZCG2026001615-A-2026-1 合同名称：深圳创新高级中学物理实验室设备设施合同 合同签署时间：2026-12-14 00:00:00 采购人名称：深圳创新高级中学 合同公告 一、合同编号：CSHT-SZCG2026001615-A-2026-1 二、合同名称：深圳创新高级中学物理实验室设备设施合同 三、项目编号（ 或招标"
+    },
+    {
+      "id": "ec97ecfe59235731",
+      "title": "【初始合同】深圳创新高级中学化学实验室设备设施合同公示",
+      "buyer": "深圳创新高级中学",
+      "budget": null,
+      "winner": "",
+      "publish_date": "2026-12-16",
+      "deadline": "",
+      "source": "广东省公共资源交易平台",
+      "source_id": "gd",
+      "url": "https://ygp.gdzwfw.gov.cn/#/44/new/jygg/v3/D?noticeId=8fbf77d1-ac66-4130-8d9a-f522f7c27d9f&projectCode=SZCG2026001616&bizCode=3881&siteCode=440300&publishDate=20261216160721&source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&classify=",
+      "region": "guangdong",
+      "city": "深圳市",
+      "province": "广东",
+      "type_hint": "结果中标",
+      "keywords": [
+        "化学实验室"
+      ],
+      "summary": "合同编号：CSHT-SZCG2026001616-A-2026-1 合同名称：深圳创新高级中学化学实验室设备设施合同 合同签署时间：2026-12-14 00:00:00 采购人名称：深圳创新高级中学 合同公告 一、合同编号：CSHT-SZCG2026001616-A-2026-1 二、合同名称：深圳创新高级中学化学实验室设备设施合同 三、项目编号（ 或招标"
+    },
     {
       "id": "5b286563ba98c7fe",
       "title": "闽南师范大学商务大数据智能分析与应用创新实验室项目结果公告（采购包1）",
