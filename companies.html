@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查公司 · 共时招标雷达</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/companies.css">
+</head>
+<body class="co-body">
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>信息查看</h1>
+      <p class="subhead">共时招标雷达</p>
+      <p id="updated">正在读取数据…</p>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="栏目">
+    <a href="index.html">标讯</a>
+    <a href="companies.html" class="on" aria-current="page">查公司</a>
+  </nav>
+</header>
+
+<div class="find co-find">
+  <div class="find-row">
+    <label class="q-wrap">
+      <span class="sr">搜索单位</span>
+      <input id="q" type="search" placeholder="输入企业名称或统一社会信用代码" autocomplete="off" enterkeyhint="search">
+    </label>
+    <button type="button" id="go">查询</button>
+  </div>
+  <div class="hints" id="examples"></div>
+  <p class="find-note">向国家企业信用信息公示系统查询公开登记信息，可以查任意市场主体。公示系统常有验证码和限流，失败时会说明原因。没有抓到的字段显示「暂无」。</p>
+</div>
+
+<div id="view" class="co-view">
+  <p class="co-loading">正在读取标讯…</p>
+</div>
+
+<footer class="co-foot">深圳共时科技 · 数字员工团队出品</footer>
+<div id="toast" role="status"></div>
+<script src="assets/companies.js"></script>
+</body>
+</html>
