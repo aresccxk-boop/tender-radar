@@ -37,12 +37,26 @@ button { cursor: pointer; }
   min-height: 64px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
   gap: 18px;
   padding: 10px 18px;
   position: sticky;
   top: 0;
   z-index: 20;
 }
+.site-nav { display: flex; gap: 6px; align-items: center; flex: none; }
+.site-nav a {
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 650;
+  background: rgba(255,255,255,.08);
+}
+.site-nav a.on { background: #f3c15a; color: var(--navy); }
+.site-nav a:hover { background: rgba(255,255,255,.18); }
+.site-nav a.on:hover { background: #f3c15a; }
 .brand { display: flex; gap: 10px; align-items: center; min-width: 220px; }
 .mark { width: 14px; height: 28px; background: #f3c15a; border-radius: 2px; }
 .top h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .02em; }
@@ -219,6 +233,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .title a { color: var(--navy); font-weight: 650; text-decoration: none; }
 .title a:hover { text-decoration: underline; }
+td.buyer a { color: var(--navy); font-weight: 650; text-decoration: none; }
+td.buyer a:hover { text-decoration: underline; }
+#focus-note:empty { display: none; }
 .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .tag {
   display: inline-block; background: var(--chip); color: var(--navy);
